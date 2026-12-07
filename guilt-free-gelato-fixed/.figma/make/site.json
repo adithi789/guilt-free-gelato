@@ -1,0 +1,11 @@
+{
+  "title": "Guilt Free Gelato",
+  "description": "Browse delicious gelato flavors and shop treats from a cozy, guilt-free gelato shop with a warm gold, white, and yellow aesthetic.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
