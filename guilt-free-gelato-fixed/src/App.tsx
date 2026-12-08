@@ -224,7 +224,7 @@ export default function App() {
           <div className="hero-image-wrap">
             {/* TODO: Swap in a real photo of the shop's gelato */}
             <img
-              src="/gelato-hero.png"
+              src={`${import.meta.env.BASE_URL}gelato-hero.png`}
               alt="Three artisan gelato scoops in a glass coupe at a sunlit gelateria"
             />
             <div className="image-stamp" aria-hidden="true">
@@ -372,7 +372,10 @@ export default function App() {
 
         <div className="craving-feature">
           <div className="craving-photo">
-            <img src="/affogato-brownie.png" alt="Vanilla affogato and pistachio gelato on a fudgy brownie" />
+            <img
+              src={`${import.meta.env.BASE_URL}affogato-brownie.png`}
+              alt="Vanilla affogato and pistachio gelato on a fudgy brownie"
+            />
             <span className="photo-note" aria-hidden="true">the dream team</span>
           </div>
           <div className="craving-callouts">

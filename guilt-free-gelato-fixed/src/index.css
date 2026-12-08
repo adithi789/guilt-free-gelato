@@ -613,9 +613,9 @@ h2 {
 
 .flavor-photo {
   background-color: color-mix(in srgb, var(--scoop) 18%, #f8f1dd);
-  background-image:
+    background-image:
     linear-gradient(to bottom, rgba(255,255,255,.04) 55%, rgba(39,30,15,.2)),
-    url("/real-flavor-lineup.png");
+  url("/guilt-free-gelato/real-flavor-lineup.png");
   background-size: 100% 100%, 500% auto;
   background-position: center, var(--photo-position) center;
   background-repeat: no-repeat;
