@@ -2454,3 +2454,64 @@ dialog.bag-drawer[open] {
     animation: none;
   }
 }
+
+/* ================= VISIT CARDS (directions and planning) ================= */
+.visit-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.visit-text {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font: 19px/1.55 var(--serif);
+}
+
+.visit-card .button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.button-outline-dark {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+}
+
+.button-outline-dark:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.button[disabled] {
+  opacity: .7;
+  cursor: progress;
+}
+
+.visit-details {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1000px) {
+  .visit-details {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .visit-details > .visit-card:first-child {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 720px) {
+  .visit-details {
+    grid-template-columns: 1fr;
+  }
+
+  .visit-details > .visit-card:first-child {
+    grid-row: auto;
+  }
+
+  .visit-card .button {
+    align-self: stretch;
+  }
+}

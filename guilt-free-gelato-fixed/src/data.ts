@@ -3,17 +3,14 @@
 // Change something here and the whole site updates.
 // =============================================================
 
-// TODO: Replace these with the real shop's details before submitting.
 export const SHOP = {
   name: 'Guilt Free Gelato',
-  addressLines: ['18 Honey Lane', 'Sunroom District'],
-  phone: '+91 98765 43210',
-  phoneHref: 'tel:+919876543210',
-  email: 'ciao@guiltfreegelato.com',
-  instagramUrl: 'https://www.instagram.com/',
-  instagramHandle: '@guiltfreegelato',
-  // What Google Maps should search for (the full street address works best)
-  mapQuery: 'Guilt Free Gelato',
+  // The shop's Google Maps listing (used for every "directions" link)
+  mapsUrl: 'https://share.google/fQO2IpFoYnjCcCKdD',
+  // TODO: Put the email address that should receive contact form messages here, e.g. 'name@gmail.com'.
+  // The first message sends a one-time "activate" email from FormSubmit to that address: click it once.
+  // While this is empty, the form still checks everything but only shows a thank-you message.
+  formEmail: '',
 }
 
 // TODO: Opening hours. Days go from 0 (Sunday) to 6 (Saturday).

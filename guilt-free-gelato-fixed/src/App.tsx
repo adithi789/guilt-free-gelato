@@ -154,15 +154,12 @@ export default function App() {
   const visibleFlavors = flavors.filter(activeFilter.test)
   const today = new Date().getDay()
   const year = new Date().getFullYear()
-  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(SHOP.mapQuery)}&output=embed`
-  const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SHOP.mapQuery)}`
   const lowestPrice = Math.min(...scoopSizes.map((s) => s.price))
 
   return (
     <main>
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <a className="brand" href="#top" aria-label="Guilt Free Gelato home">
-          <span className="brand-mark">G</span>
           <span>
             Guilt Free
             <small>gelato</small>
@@ -492,7 +489,7 @@ export default function App() {
             <h2>Find your way to<br /><em>something delicious.</em></h2>
             <OpenStatusBadge status={status} />
             <p className="visit-hours">{hoursSummary()}</p>
-            <a className="button button-light" href={directionsUrl} target="_blank" rel="noreferrer">
+            <a className="button button-light" href={SHOP.mapsUrl} target="_blank" rel="noreferrer">
               Get directions <ArrowIcon />
             </a>
           </div>
@@ -525,25 +522,25 @@ export default function App() {
           <div className="visit-card">
             <span className="kicker">Where</span>
             <h3>Find us</h3>
-            <address>
-              {SHOP.addressLines.map((line) => (
-                <span key={line}>{line}<br /></span>
-              ))}
-            </address>
-            <ul className="visit-links">
-              <li><a href={SHOP.phoneHref}>{SHOP.phone}</a></li>
-              <li><a href={`mailto:${SHOP.email}`}>{SHOP.email}</a></li>
-              <li><a href={SHOP.instagramUrl} target="_blank" rel="noreferrer">{SHOP.instagramHandle} on Instagram</a></li>
-            </ul>
+            <p className="visit-text">
+              Our cozy little shop is on Google Maps, with directions, photos and reviews from
+              other gelato lovers.
+            </p>
+            <a className="button button-dark" href={SHOP.mapsUrl} target="_blank" rel="noreferrer">
+              Open in Google Maps <ArrowIcon />
+            </a>
           </div>
 
-          <div className="visit-card map-card">
-            <iframe
-              title={`Map showing the location of ${SHOP.name}`}
-              src={mapSrc}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="visit-card">
+            <span className="kicker">Plan ahead</span>
+            <h3>Parties &amp; pickups</h3>
+            <p className="visit-text">
+              Fill your bag online and show the pickup summary at the counter, or send us a note
+              about a birthday, office treat or dessert table.
+            </p>
+            <a className="button button-outline-dark" href="#contact">
+              Send us a message <ArrowIcon />
+            </a>
           </div>
         </div>
       </section>
@@ -564,14 +561,13 @@ export default function App() {
 
       <footer>
         <a className="brand footer-brand" href="#top" aria-label="Back to top">
-          <span className="brand-mark">G</span>
           <span>Guilt Free<small>gelato</small></span>
         </a>
         <p>Gelato that loves you back.</p>
         <div className="footer-links">
-          <a href={SHOP.instagramUrl} target="_blank" rel="noreferrer">Instagram</a>
           <a href="#menu">Menu</a>
           <a href="#story">Our story</a>
+          <a href={SHOP.mapsUrl} target="_blank" rel="noreferrer">Directions</a>
           <a href="#contact">Say hello</a>
         </div>
         <small>© {year} Guilt Free Gelato</small>
