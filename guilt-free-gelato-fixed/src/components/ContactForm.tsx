@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { SHOP } from '../data'
 
 type Values = {
   name: string
@@ -12,6 +13,12 @@ type Values = {
 type Errors = Partial<Record<keyof Values, string>>
 
 const EMPTY: Values = { name: '', email: '', phone: '', reason: 'question', eventDate: '', message: '' }
+
+const REASON_LABELS: Record<string, string> = {
+  question: 'A question',
+  catering: 'Party or catering order',
+  feedback: 'Feedback',
+}
 
 function todayString(): string {
   const now = new Date()
@@ -36,12 +43,33 @@ function validate(values: Values): Errors {
   return errors
 }
 
-// NOTE: This form isn't connected to a server, so it shows a thank-you message instead of sending.
-// To make it real, connect it to a service like Formspree.
+// Sends the message to SHOP.formEmail through FormSubmit (a free form service, no account or server needed).
+// If no email is set in data.ts, it checks the fields and shows the thank-you message without sending.
+async function sendMessage(values: Values): Promise<void> {
+  if (!SHOP.formEmail) return
+  const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SHOP.formEmail)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      _subject: `Website message: ${REASON_LABELS[values.reason] ?? 'Message'}`,
+      _template: 'table',
+      name: values.name.trim(),
+      email: values.email.trim(),
+      phone: values.phone.trim() || 'Not given',
+      reason: REASON_LABELS[values.reason] ?? values.reason,
+      'event date': values.eventDate || 'Not given',
+      message: values.message.trim(),
+    }),
+  })
+  if (!response.ok) throw new Error(`FormSubmit answered ${response.status}`)
+}
+
 export default function ContactForm() {
   const [values, setValues] = useState<Values>(EMPTY)
   const [errors, setErrors] = useState<Errors>({})
   const [sentTo, setSentTo] = useState<string | null>(null)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState('')
   const formRef = useRef<HTMLFormElement>(null)
 
   function update(event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
@@ -57,17 +85,27 @@ export default function ContactForm() {
     setErrors((current) => ({ ...current, [field]: validate(values)[field] }))
   }
 
-  function handleSubmit(event: FormEvent) {
+  async function handleSubmit(event: FormEvent) {
     event.preventDefault()
+    if (sending) return
     const found = validate(values)
     setErrors(found)
+    setSendError('')
     const firstInvalid = Object.keys(found)[0]
     if (firstInvalid) {
       formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus()
       return
     }
-    setSentTo(values.name.trim().split(' ')[0])
-    setValues(EMPTY)
+    setSending(true)
+    try {
+      await sendMessage(values)
+      setSentTo(values.name.trim().split(' ')[0])
+      setValues(EMPTY)
+    } catch {
+      setSendError('Your message couldn’t be sent. Check your connection and try again.')
+    } finally {
+      setSending(false)
+    }
   }
 
   if (sentTo) {
@@ -147,8 +185,13 @@ export default function ContactForm() {
         {errorText('message')}
       </div>
 
-      <button type="submit" className="button button-dark">
-        Send message
+      {sendError && (
+        <p className="form-error" role="alert">
+          {sendError}
+        </p>
+      )}
+      <button type="submit" className="button button-dark" disabled={sending} aria-busy={sending}>
+        {sending ? 'Sending…' : 'Send message'}
       </button>
     </form>
   )
